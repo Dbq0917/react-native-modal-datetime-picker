@@ -91,31 +91,78 @@ export default Example;
 
 👉 Please notice that **all the [`@react-native-community/react-native-datetimepicker`](https://github.com/react-native-community/react-native-datetimepicker) props are supported** as well!
 
-| Name                      | Type      | Default      | Description                                                                                                                                 |
-| ------------------------- | --------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `buttonTextColorIOS`      | string    |              | The color of the confirm button texts (iOS)                                                                                                 |
-| `backdropStyleIOS`        | style     |              | The style of the picker backdrop view style (iOS)                                                                                           |
-| `cancelButtonTestID`      | string    |              | Used to locate cancel button in end-to-end tests                                                                                            |
-| `cancelTextIOS`           | string    | "Cancel"     | The label of the cancel button (iOS)                                                                                                        |
-| `confirmButtonTestID`     | string    |              | Used to locate confirm button in end-to-end tests                                                                                           |
-| `confirmTextIOS`          | string    | "Confirm"    | The label of the confirm button (iOS)                                                                                                       |
-| `customCancelButtonIOS`   | component |              | Overrides the default cancel button component (iOS)                                                                                         |
-| `customConfirmButtonIOS`  | component |              | Overrides the default confirm button component (iOS)                                                                                        |
-| `customHeaderIOS`         | component |              | Overrides the default header component (iOS)                                                                                                |
-| `customPickerIOS`         | component |              | Overrides the default native picker component (iOS)                                                                                         |
-| `date`                    | obj       | new Date()   | Initial selected date/time                                                                                                                  |
-| `isVisible`               | bool      | false        | Show the datetime picker?                                                                                                                   |
-| `isDarkModeEnabled`       | bool?     | undefined    | Forces the picker dark/light mode if set (otherwise fallbacks to the Appearance color scheme) (iOS)                                         |
-| `modalPropsIOS`           | object    | {}           | Additional [modal](https://reactnative.dev/docs/modal) props for iOS                                                                        |
-| `modalStyleIOS`           | style     |              | Style of the modal content (iOS)                                                                                                            |
-| `mode`                    | string    | "date"       | Choose between "date", "time", and "datetime"                                                                                               |
-| `onCancel`                | func      | **REQUIRED** | Function called on dismiss                                                                                                                  |
-| `onChange`                | func      | () => null   | Function called when the date changes (with the new date as parameter).                                                                     |
-| `onConfirm`               | func      | **REQUIRED** | Function called on date or time picked. It returns the date or time as a JavaScript Date object                                             |
-| `onHide`                  | func      | () => null   | Called after the hide animation                                                                                                             |
-| `pickerContainerStyleIOS` | style     |              | The style of the picker container (iOS)                                                                                                     |
-| `pickerStyleIOS`          | style     |              | The style of the picker component wrapper (iOS)                                                                                             |
-| `pickerComponentStyleIOS` | style     |              | The style applied to the actual picker component - this can be either a native iOS picker or a custom one if `customPickerIOS` was provided |
+| Name                        | Type             | Default                              | Description                                                                                                                                 |
+| --------------------------- | ---------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `buttonTextColorIOS`        | string           |                                      | The color of the confirm button texts (iOS)                                                                                                 |
+| `backdropStyleIOS`          | style            |                                      | The style of the picker backdrop view style (iOS)                                                                                           |
+| `cancelButtonTestID`        | string           |                                      | Used to locate cancel button in end-to-end tests                                                                                            |
+| `cancelTextIOS`             | string           | "Cancel"                             | The label of the cancel button (iOS)                                                                                                        |
+| `confirmButtonTestID`       | string           |                                      | Used to locate confirm button in end-to-end tests                                                                                           |
+| `confirmTextIOS`            | string           | "Confirm"                            | The label of the confirm button (iOS)                                                                                                       |
+| `customCancelButtonIOS`     | component        |                                      | Overrides the default cancel button component (iOS)                                                                                         |
+| `customConfirmButtonIOS`    | component        |                                      | Overrides the default confirm button component (iOS)                                                                                        |
+| `customHeaderIOS`           | component        |                                      | Overrides the default header component (iOS)                                                                                                |
+| `customPickerIOS`           | component        |                                      | Overrides the default native picker component (iOS)                                                                                         |
+| `date`                      | obj              | new Date()                           | Initial selected date/time                                                                                                                  |
+| `isVisible`                 | bool             | false                                | Show the datetime picker?                                                                                                                   |
+| `selectionKey`              | string \| number |                                      | Stable per-shift key. Pickers with the same key share one owner and one journal                                                             |
+| `shiftKey`                  | string \| number |                                      | Alias for `selectionKey`                                                                                                                    |
+| `shiftId`                   | string \| number |                                      | Alias for `selectionKey`                                                                                                                    |
+| `pickerKey`                 | string \| number |                                      | Alias for `selectionKey`                                                                                                                    |
+| `pickerId`                  | string \| number |                                      | Alias for `selectionKey`                                                                                                                    |
+| `selectionId`               | string \| number |                                      | Alias for `selectionKey`                                                                                                                    |
+| `selectionStorage`          | obj              |                                      | AsyncStorage-compatible storage for the per-shift journal. Share the same instance between screens                                          |
+| `storage`                   | obj              |                                      | Alias for `selectionStorage`                                                                                                                |
+| `storageKeyPrefix`          | string           | "react-native-modal-datetime-picker" | Prefix used for journal keys                                                                                                                |
+| `selectionStorageKeyPrefix` | string           |                                      | Alias for `storageKeyPrefix`                                                                                                                |
+| `legacySelectionKey`        | string \| func   |                                      | Key (or key factory) used by the previous date-only persistence. Its date is migrated into the current journal                              |
+| `legacyStorageKey`          | string \| func   |                                      | Alias for `legacySelectionKey`                                                                                                              |
+| `isDarkModeEnabled`         | bool?            | undefined                            | Forces the picker dark/light mode if set (otherwise fallbacks to the Appearance color scheme) (iOS)                                         |
+| `modalPropsIOS`             | object           | {}                                   | Additional [modal](https://reactnative.dev/docs/modal) props for iOS                                                                        |
+| `modalStyleIOS`             | style            |                                      | Style of the modal content (iOS)                                                                                                            |
+| `mode`                      | string           | "date"                               | Choose between "date", "time", and "datetime"                                                                                               |
+| `onCancel`                  | func             | **REQUIRED**                         | Function called on dismiss                                                                                                                  |
+| `onChange`                  | func             | () => null                           | Function called when the date changes (with the new date as parameter).                                                                     |
+| `onConfirm`                 | func             | **REQUIRED**                         | Function called on date or time picked. It returns the date or time as a JavaScript Date object                                             |
+| `onHide`                    | func             | () => null                           | Called after the hide animation                                                                                                             |
+| `pickerContainerStyleIOS`   | style            |                                      | The style of the picker container (iOS)                                                                                                     |
+| `pickerStyleIOS`            | style            |                                      | The style of the picker component wrapper (iOS)                                                                                             |
+| `pickerComponentStyleIOS`   | style            |                                      | The style applied to the actual picker component - this can be either a native iOS picker or a custom one if `customPickerIOS` was provided |
+
+### Sharing one picker between a list and a detail screen
+
+Give both pickers the same stable shift key and the same storage instance.
+Only the first component that opens the picker becomes the owner of the native
+picker and the only component that calls `onConfirm`. The other component
+follows the confirmed result through `onChange` (and `onHide` while that page
+is visible). It never calls `onConfirm`, so the shift is written only once.
+
+```javascript
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import DateTimePickerModal from "react-native-modal-datetime-picker";
+
+const sharedPickerProps = {
+  selectionKey: `shift:${shift.id}`,
+  selectionStorage: AsyncStorage,
+  mode: mode,
+  onCancel: hidePicker,
+  onConfirm: saveShiftOnce,
+};
+
+// Both the list page and the detail page render the picker with
+// sharedPickerProps. They see the same confirmed result.
+<DateTimePickerModal isVisible={isVisible} {...sharedPickerProps} />;
+```
+
+The selection is persisted as a versioned journal:
+
+- `date` step, then `time` step for `mode="datetime"`, then one settlement.
+- Native callbacks are de-duplicated by event id, so a duplicate confirm or a
+  late cancel cannot settle/withdraw the value again.
+- Restarting the process restores the journal's current step and selected date.
+- A previous date-only record is migrated; for `datetime` mode its date is
+  kept and the picker resumes on the time step.
+- Changing `mode` while the picker is open updates the step immediately.
 
 ## Frequently Asked Questions
 
